@@ -3,8 +3,8 @@
 #include <cstddef>
 #include <memory>
 #include <vector>
-#include "engine/math/Bounds.h"
-#include "engine/math/Math3d.h"
+#include "engine_math/Bounds.h"
+#include "engine_math/Math3d.h"
 #include "engine/renderer/Framebuffer.h"
 #include "engine/renderer/Material.h"
 #include "engine/renderer/Mesh.h"

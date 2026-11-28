@@ -2,8 +2,8 @@
 #define SHADER_H
 #include <string>
 #include <unordered_map>
-#include "engine/math/Math3d.h"
-#include "engine/utils/Logger.h"
+#include "engine_math/Math3d.h"
+#include "engine_logger/Logger.h"
 #include "engine/renderer/Material.h"
 
 class Shader 

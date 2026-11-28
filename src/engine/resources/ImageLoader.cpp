@@ -1,5 +1,5 @@
 #include "engine/resources/ImageLoader.h"
-#include "engine/utils/Logger.h"
+#include "engine_logger/Logger.h"
 #include <algorithm>
 #include <cctype>
 #include <cstdint>

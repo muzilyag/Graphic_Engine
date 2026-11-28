@@ -1,5 +1,5 @@
 #include "engine/resources/ObjLoader.h"
-#include "engine/utils/Logger.h"
+#include "engine_logger/Logger.h"
 #include <fstream>
 #include <sstream>
 #include <unordered_map>

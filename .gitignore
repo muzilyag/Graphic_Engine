@@ -2,6 +2,8 @@
 *.bmp
 *.tga
 *.obj
-backup.txt
+*.a
+*.lib
+*.o
 build/
 .vscode/

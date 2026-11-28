@@ -1,7 +1,7 @@
 #ifndef MATERIAL_H
 #define MATERIAL_H
 #include <memory>
-#include "engine/math/Math3d.h"
+#include "engine_math/Math3d.h"
 #include "engine/renderer/Texture.h"
 
 struct Material

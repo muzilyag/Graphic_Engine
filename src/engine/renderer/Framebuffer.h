@@ -1,6 +1,6 @@
 #ifndef FRAMEBUFFER_H
 #define FRAMEBUFFER_H
-#include "engine/utils/Logger.h"
+#include "engine_logger/Logger.h"
 
 enum class FramebufferType
 {

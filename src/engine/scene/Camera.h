@@ -1,6 +1,6 @@
 #ifndef CAMERA_H
 #define CAMERA_H
-#include "engine/math/Math3d.h"
+#include "engine_math/Math3d.h"
 
 class Camera
 {

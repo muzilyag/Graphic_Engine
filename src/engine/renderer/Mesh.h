@@ -2,9 +2,9 @@
 #define MESH_H
 #include <cstddef>
 #include <vector>
-#include "engine/math/Bounds.h"
-#include "engine/math/Math3d.h"
-#include "engine/utils/Logger.h"
+#include "engine_math/Bounds.h"
+#include "engine_math/Math3d.h"
+#include "engine_logger/Logger.h"
 
 struct Vertex
 {

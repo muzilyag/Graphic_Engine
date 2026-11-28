@@ -6,7 +6,7 @@
 #include "engine/renderer/Mesh.h"
 #include "engine/renderer/Shader.h"
 #include "engine/renderer/Texture.h"
-#include "engine/utils/Logger.h"
+#include "engine_logger/Logger.h"
 
 class ResourceManager
 {

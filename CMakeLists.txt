@@ -5,12 +5,13 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+find_package(EngineMath REQUIRED)
+find_package(EngineLogger REQUIRED)
+
 set(ENGINE_SOURCES
     "src/engine/core/Application.cpp"
     "src/engine/platform/Window.cpp"
     "src/engine/platform/GLLoader.cpp"
-    "src/engine/math/Bounds.cpp"
-    "src/engine/math/Math3d.cpp"
     "src/engine/renderer/Framebuffer.cpp"
     "src/engine/renderer/Mesh.cpp"
     "src/engine/renderer/Primitives.cpp"
@@ -24,13 +25,17 @@ set(ENGINE_SOURCES
     "src/engine/scene/Entity.cpp"
     "src/engine/scene/Scene.cpp"
     "src/engine/scene/Transform.cpp"
-    "src/engine/utils/Logger.cpp"
 )
 
 add_library(EngineLib STATIC ${ENGINE_SOURCES})
 
 target_include_directories(EngineLib PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}/src"
+)
+
+target_link_libraries(EngineLib PUBLIC
+    EngineMath::EngineMath
+    EngineLogger::EngineLogger
 )
 
 if(WIN32)
