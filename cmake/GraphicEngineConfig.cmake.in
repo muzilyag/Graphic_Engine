@@ -1,0 +1,9 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_dependency(EngineMath)
+find_dependency(EngineLogger)
+
+include("${CMAKE_CURRENT_LIST_DIR}/GraphicEngineTargets.cmake")
+
+set_and_check(GRAPHIC_ENGINE_SHADERS_DIR "@PACKAGE_GRAPHIC_ENGINE_INSTALL_SHADERS_DIR@")

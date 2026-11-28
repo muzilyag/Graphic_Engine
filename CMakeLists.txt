@@ -1,65 +1,85 @@
 cmake_minimum_required(VERSION 3.10)
-project(Engine)
+project(GraphicEngine LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+include(CMakePackageConfigHelpers)
+
 find_package(EngineMath REQUIRED)
 find_package(EngineLogger REQUIRED)
 
-set(ENGINE_SOURCES
-    "src/engine/core/Application.cpp"
-    "src/engine/platform/Window.cpp"
-    "src/engine/platform/GLLoader.cpp"
-    "src/engine/renderer/Framebuffer.cpp"
-    "src/engine/renderer/Mesh.cpp"
-    "src/engine/renderer/Primitives.cpp"
-    "src/engine/renderer/Renderer.cpp"
-    "src/engine/renderer/Shader.cpp"
-    "src/engine/renderer/Texture.cpp"
-    "src/engine/resources/ImageLoader.cpp"
-    "src/engine/resources/ObjLoader.cpp"
-    "src/engine/resources/ResourceManager.cpp"
-    "src/engine/scene/Camera.cpp"
-    "src/engine/scene/Entity.cpp"
-    "src/engine/scene/Scene.cpp"
-    "src/engine/scene/Transform.cpp"
+add_library(GraphicEngine STATIC
+    "src/gl/GLLoader.cpp"
+    "src/renderer/Framebuffer.cpp"
+    "src/renderer/Mesh.cpp"
+    "src/renderer/Primitives.cpp"
+    "src/renderer/Renderer.cpp"
+    "src/renderer/Shader.cpp"
+    "src/renderer/Texture.cpp"
+    "src/resources/ImageLoader.cpp"
+    "src/resources/ObjLoader.cpp"
+    "src/resources/ResourceManager.cpp"
+    "src/scene/Camera.cpp"
+    "src/scene/Entity.cpp"
+    "src/scene/Scene.cpp"
+    "src/scene/Transform.cpp"
 )
 
-add_library(EngineLib STATIC ${ENGINE_SOURCES})
-
-target_include_directories(EngineLib PUBLIC
-    "${CMAKE_CURRENT_SOURCE_DIR}/src"
+target_include_directories(GraphicEngine
+    PUBLIC
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+        $<INSTALL_INTERFACE:include>
+    PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/src"
 )
 
-target_link_libraries(EngineLib PUBLIC
-    EngineMath::EngineMath
-    EngineLogger::EngineLogger
+target_link_libraries(GraphicEngine
+    PUBLIC
+        EngineMath::EngineMath
+        EngineLogger::EngineLogger
 )
 
 if(WIN32)
-    target_compile_definitions(EngineLib PUBLIC
+    target_compile_definitions(GraphicEngine PRIVATE
         WIN32_LEAN_AND_MEAN
         NOMINMAX
     )
-    target_link_libraries(EngineLib PUBLIC
+    target_link_libraries(GraphicEngine PRIVATE
         opengl32
-        gdi32
-        user32
-        kernel32
     )
 endif()
 
-add_executable(Sandbox
-    "src/sandbox/Main.cpp"
-    "src/sandbox/SandboxApp.cpp"
+set(GRAPHIC_ENGINE_INSTALL_SHADERS_DIR "share/graphic_engine/shaders")
+
+configure_package_config_file(
+    "${CMAKE_CURRENT_SOURCE_DIR}/cmake/GraphicEngineConfig.cmake.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/GraphicEngineConfig.cmake"
+    INSTALL_DESTINATION lib/cmake/GraphicEngine
+    PATH_VARS GRAPHIC_ENGINE_INSTALL_SHADERS_DIR
 )
 
-target_link_libraries(Sandbox PRIVATE EngineLib)
+install(TARGETS GraphicEngine
+    EXPORT GraphicEngineTargets
+    ARCHIVE DESTINATION lib
+)
 
-add_custom_command(TARGET Sandbox POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-        "${CMAKE_SOURCE_DIR}/assets"
-        "$<TARGET_FILE_DIR:Sandbox>/assets"
+install(DIRECTORY include/
+    DESTINATION include
+)
+
+install(DIRECTORY assets/shaders/
+    DESTINATION "${GRAPHIC_ENGINE_INSTALL_SHADERS_DIR}"
+)
+
+install(EXPORT GraphicEngineTargets
+    FILE GraphicEngineTargets.cmake
+    NAMESPACE GraphicEngine::
+    DESTINATION lib/cmake/GraphicEngine
+)
+
+install(FILES
+    "${CMAKE_CURRENT_BINARY_DIR}/GraphicEngineConfig.cmake"
+    DESTINATION lib/cmake/GraphicEngine
 )
